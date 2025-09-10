@@ -10,10 +10,22 @@
     "test": "jest"
   },
   "dependencies": {
+    "@react-native-firebase/app": "^23.3.1",
+    "@react-native-firebase/firestore": "^23.3.1",
+    "@react-native-firebase/storage": "^23.3.1",
+    "@react-native/new-app-screen": "0.81.1",
+    "@react-navigation/core": "^6.4.17",
+    "@react-navigation/drawer": "^6.7.2",
+    "@react-navigation/native": "^6.1.18",
+    "@react-navigation/native-stack": "^6.11.0",
+    "@react-navigation/stack": "^6.4.1",
     "react": "19.1.0",
     "react-native": "0.81.1",
-    "@react-native/new-app-screen": "0.81.1",
-    "react-native-safe-area-context": "^5.5.2"
+    "react-native-gesture-handler": "^2.28.0",
+    "react-native-reanimated": "^3.19.1",
+    "react-native-safe-area-context": "^5.6.1",
+    "react-native-screens": "^4.15.4",
+    "react-native-vision-camera": "^4.7.2"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
