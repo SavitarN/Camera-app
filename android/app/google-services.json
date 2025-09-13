@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "478652485838",
+    "project_id": "phototaker-f0b0f",
+    "storage_bucket": "phototaker-f0b0f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:478652485838:android:ac8c09617a5e2db37d409f",
+        "android_client_info": {
+          "package_name": "com.phototaker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB_t9h5OIXUi3C9CAOiRj_4MU0iXCgY9wA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
