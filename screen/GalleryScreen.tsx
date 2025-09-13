@@ -30,7 +30,7 @@ const GalleryScreen: React.FC = () => {
     );
   }
   return (
-    <View>
+    <View style={styles.container}>
       <FlatList
         data={photos}
         keyExtractor={(_, index) => index.toString()}
@@ -49,12 +49,12 @@ const GalleryScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 5,
   },
   image: {
-    width: 100,
-    height: 100,
+    width: 200,
+    height: 200,
     margin: 5,
+    borderRadius: 30,
   },
 });
 
