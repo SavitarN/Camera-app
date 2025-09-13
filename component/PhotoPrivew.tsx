@@ -1,12 +1,39 @@
-import React from 'react';
+import React, { useState } from 'react';
 
-import { View, Image, Pressable, StyleSheet, Text } from 'react-native';
-
+import {
+  View,
+  Image,
+  Pressable,
+  StyleSheet,
+  Text,
+  Alert,
+  ActivityIndicator,
+} from 'react-native';
+import firestore from '@react-native-firebase/firestore';
+import RNFS from 'react-native-fs';
 type PreviewPhotoProps = {
   photoPath: string;
   onRetake: () => void;
 };
 const PhotoPrivew: React.FC<PreviewPhotoProps> = ({ photoPath, onRetake }) => {
+  const [uploading, setUploading] = useState(false);
+
+  const savePhoto = async () => {
+    try {
+      const photoBase64 = await RNFS.readFile(photoPath, 'base64');
+
+      await firestore().collection('photos').add({
+        image: photoBase64,
+        timestamp: Date.now(),
+      });
+
+      Alert.alert('Success', 'Photo saved to gallery!');
+      onRetake();
+    } catch (error) {
+      console.log('upload failed', error);
+      setUploading(false);
+    }
+  };
   return (
     <View style={{ flex: 1 }}>
       <Image
@@ -14,9 +41,21 @@ const PhotoPrivew: React.FC<PreviewPhotoProps> = ({ photoPath, onRetake }) => {
         style={{ flex: 1 }}
         resizeMode="contain"
       />
-      <Pressable style={styles.button} onPress={onRetake}>
-        <Text style={styles.buttonText}>Retake</Text>
-      </Pressable>
+      {uploading ? (
+        <ActivityIndicator size="large" color="#007BFF" style={styles.loader} />
+      ) : (
+        <>
+          <Pressable style={styles.button} onPress={onRetake}>
+            <Text style={styles.buttonText}>Retake</Text>
+          </Pressable>
+          <Pressable
+            style={[styles.button, { bottom: 120, backgroundColor: '#28a745' }]}
+            onPress={savePhoto}
+          >
+            <Text style={styles.buttonText}>Save</Text>
+          </Pressable>
+        </>
+      )}
     </View>
   );
 };
@@ -33,6 +72,11 @@ const styles = StyleSheet.create({
   buttonText: {
     color: 'white',
     fontWeight: 'bold',
+  },
+  loader: {
+    position: 'absolute',
+    bottom: 100,
+    alignSelf: 'center',
   },
 });
 
