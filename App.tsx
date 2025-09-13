@@ -8,6 +8,7 @@ import GalleryScreen from './screen/GalleryScreen';
 export type RootStackParamList = {
   Home: undefined;
   Camera: undefined;
+  Gallery: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
